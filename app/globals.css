@@ -265,21 +265,94 @@ p {
 }
 
 .navbar-cta {
-  display: flex;
+  --cta-fill: transparent;
+
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-full);
-  font-size: 12px;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+
+  color: var(--color-foreground);
+  background: var(--cta-fill);
+
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition: var(--transition-normal);
+
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 300ms ease;
+}
+
+/* Animated incomplete border */
+.navbar-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 230deg,
+    #C66A35 280deg,
+    #C66A35 330deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: cta-border-spin 5s linear infinite;
+}
+
+/* Hover fill */
+.navbar-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #C66A35;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms ease;
+}
+
+.navbar-cta:hover::after {
+  transform: scaleX(1);
 }
 
 .navbar-cta:hover {
-  background: var(--color-foreground);
-  color: var(--color-white);
+  color: #FFFFFF;
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cta-border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-cta::before,
+  .navbar-cta::after {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* Mobile toggle */
@@ -394,12 +467,87 @@ backdrop-filter: blur(85px) saturate(115%);
   font-family: var(--font-body);
   font-size: 11px;
 }
-
 .mobile-nav-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
   width: 100%;
+  padding: 15px 22px;
   margin-top: auto;
+
+  color: var(--color-foreground);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  font-size: 13px;
+  font-weight: 600;
 }
 
+/* Animated orange fill */
+.mobile-nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #C66A35;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: mobile-cta-fill 6s ease-in-out infinite;
+}
+
+/* Animated incomplete border */
+.mobile-nav-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(
+      var(--color-background),
+      var(--color-background)
+    ) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      transparent 0deg,
+      transparent 230deg,
+      #C66A35 280deg,
+      #C66A35 330deg,
+      transparent 360deg
+    ) border-box;
+
+  animation: cta-border-spin 5s linear infinite;
+}
+
+/* Automatic fill cycle */
+@keyframes mobile-cta-fill {
+  0%, 15% {
+    transform: scaleX(0);
+  }
+
+  50%, 75% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-cta::before,
+  .mobile-nav-cta::after {
+    animation: none;
+  }
+}
 /* Responsive */
 
 @media (max-width: 768px) {

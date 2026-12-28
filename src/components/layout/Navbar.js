@@ -114,7 +114,7 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <Link href="/contact" className="navbar-cta">
-            Start a Project
+            <span>Start a Project</span>
             <span aria-hidden="true">↗</span>
           </Link>
 
@@ -188,7 +188,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="main-cta mobile-nav-cta"
+            className="mobile-nav-cta"
             tabIndex={menuOpen ? 0 : -1}
             onClick={() => setMenuOpen(false)}
           >
