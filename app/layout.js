@@ -1,5 +1,6 @@
 import { Manrope, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/src/components/layout/Navbar";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -63,13 +64,18 @@ export const metadata = {
   },
 };
 
+
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       className={`${manrope.variable} ${dmSerifDisplay.variable}`}
     >
-      <body className="min-h-screen flex flex-col antialiased">{children}</body>
+      <body className="min-h-screen flex flex-col antialiased">
+        <Navbar />
+
+        {children}
+      </body>
     </html>
   );
 }
