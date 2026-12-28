@@ -1,26 +1,261 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================
+   10. PRIMARY CTA — MAIN CTA
+========================================= */
+
+.main-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 28px;
+
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.main-cta:hover {
+  background: var(--color-foreground);
+  border-color: var(--color-foreground);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.main-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.main-cta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Secondary CTA */
+
+.secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 28px;
+
+  background: transparent;
+  color: var(--color-foreground);
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: all var(--transition-normal);
+}
+
+.secondary-cta:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   11. AUTO EFFECTS
+   Effects work independently of hover.
+========================================= */
+
+/* Continuous subtle floating effect */
+
+.auto-float {
+  animation: auto-float 4s ease-in-out infinite;
+}
+
+@keyframes auto-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Continuous gentle pulse */
+
+.auto-pulse {
+  animation: auto-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes auto-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* Continuous rotation */
+
+.auto-rotate {
+  animation: auto-rotate 12s linear infinite;
+}
+
+@keyframes auto-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Lottie animation container */
+
+.auto-effect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+Lottie animations are controlled through their
+animation files and React components.
+
+Use this class as the container.
+Do not use CSS animation on the same element
+when Lottie already controls its movement.
+*/
+
+/* =========================================
+   12. HOVER EFFECTS
+========================================= */
+
+.hover-lift {
+  transition: transform var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+.hover-scale {
+  transition: transform var(--transition-normal);
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+.hover-accent:hover {
+  color: var(--color-primary);
+}
+
+/* =========================================
+   13. UTILITY CLASSES
+========================================= */
+
+.surface-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   14. FUTURE CLASS USAGE REFERENCE
+========================================= */
+
+/*
+BRAND CTA
+.main-cta          Primary action button
+.secondary-cta     Secondary action button
+
+ANIMATION
+.auto-effect       Lottie animation wrapper
+.auto-float        Continuous floating effect
+.auto-pulse        Continuous opacity pulse
+.auto-rotate       Continuous rotation
+
+HOVER INTERACTIONS
+.hover-lift        Move element upwards
+.hover-scale       Slightly enlarge element
+.hover-accent      Change text to brand accent
+
+LAYOUT
+.container         Responsive content container
+.section-padding   Standard section spacing
+.section-heading   Section heading wrapper
+
+SURFACES
+.surface-card      Standard card surface
+.glass-surface     Frosted glass surface
+
+TYPOGRAPHY
+.display-heading   Editorial display heading
+.body-text         Body typography
+.text-muted        Secondary text
+.section-label    Small uppercase section label
+
+RESPONSIVE
+Mobile-specific styles should be added inside
+appropriate media queries, not scattered
+throughout the style sheet.
+
+ACCESSIBILITY
+Respect reduced-motion preferences.
+Never make important information dependent
+on animation or hover interactions.
+*/
+
+/* =========================================
+   15. REDUCED MOTION — AUTO EFFECTS
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-float,
+  .auto-pulse,
+  .auto-rotate {
+    animation: none;
+  }
+
+  .main-cta,
+  .secondary-cta,
+  .hover-lift,
+  .hover-scale {
+    transition: none;
+  }
 }
