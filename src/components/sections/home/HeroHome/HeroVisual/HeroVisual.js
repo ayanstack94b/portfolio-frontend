@@ -1,57 +1,50 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import ProjectLayers from "./ProjectLayers";
 import ScanBeam from "./ScanBeam";
 import GlitchTransition from "./GlitchTransition";
 import ProjectIndicator from "./ProjectIndicator";
+import heroProjects from "../data/heroProjects";
 
 export default function HeroVisual() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((current) => (current + 1) % heroProjects.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div
-      className="
-        relative
-        mx-auto
-        w-full
-        max-w-[620px]
-        aspect-[1/1.05]
-        isolate
-      "
+      className="relative mx-auto aspect-[1/1.05] w-full max-w-[620px] isolate"
       aria-label="Selected digital product showcases"
     >
       {/* Decorative background */}
       <div
         aria-hidden="true"
-        className="
-          absolute
-          left-1/2
-          top-1/2
-          h-[72%]
-          w-[72%]
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-secondary
-          opacity-70
-        "
+        className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary opacity-70"
       />
 
       {/* Visual stage */}
-      <div
-        className="
-          absolute
-          inset-x-0
-          top-[5%]
-          bottom-[18%]
-        "
-      >
-        <ProjectLayers />
+      <div className="absolute inset-x-0 bottom-[18%] top-[5%]">
+        <ProjectLayers activeIndex={activeIndex} />
 
         <GlitchTransition />
-
         <ScanBeam />
       </div>
 
-      {/* Project information */}
+      {/* Project indicator */}
       <div className="absolute inset-x-0 bottom-[5%]">
-        <ProjectIndicator />
+        <ProjectIndicator
+          activeIndex={activeIndex}
+          setActiveIndex={setActiveIndex}
+          totalProjects={heroProjects.length}
+          projects={heroProjects}
+        />
       </div>
 
       {/* Decorative coordinates */}

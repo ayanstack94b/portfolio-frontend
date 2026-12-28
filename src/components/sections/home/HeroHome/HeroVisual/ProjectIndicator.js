@@ -1,4 +1,11 @@
-export default function ProjectIndicator() {
+export default function ProjectIndicator({
+  activeIndex,
+  setActiveIndex,
+  totalProjects,
+  projects,
+}) {
+  const currentProject = projects[activeIndex];
+
   return (
     <div className="flex items-center justify-between gap-4 border-t border-foreground/15 pt-4">
       {/* Project information */}
@@ -8,23 +15,37 @@ export default function ProjectIndicator() {
         </span>
 
         <span className="truncate font-display text-base text-foreground sm:text-lg">
-          Digital Product Interface
+          {currentProject.title}
         </span>
       </div>
 
-      {/* Pagination indicators */}
-      <div
-        className="flex shrink-0 items-center gap-2"
-        aria-label="Project 1 of 3"
-      >
-        <span className="h-1.5 w-6 rounded-full bg-primary" />
-        <span className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
-        <span className="h-1.5 w-1.5 rounded-full bg-foreground/25" />
+      {/* Interactive pagination */}
+      <div className="flex shrink-0 items-center gap-2">
+        {projects.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Show project ${index + 1}: ${project.title}`}
+            aria-current={activeIndex === index ? "true" : undefined}
+            className={`
+              h-1.5 rounded-full transition-all duration-300
+              focus-visible:outline-2 focus-visible:outline-offset-4
+              focus-visible:outline-primary
+              ${
+                activeIndex === index
+                  ? "w-6 bg-primary"
+                  : "w-1.5 bg-foreground/25 hover:bg-primary/60"
+              }
+            `}
+          />
+        ))}
       </div>
 
       {/* Project counter */}
       <span className="hidden shrink-0 text-xs font-medium tracking-wider text-muted sm:block">
-        01 / 03
+        {String(activeIndex + 1).padStart(2, "0")} /{" "}
+        {String(totalProjects).padStart(2, "0")}
       </span>
     </div>
   );
