@@ -1,9 +1,10 @@
 import { Manrope, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 
-import SmoothScroll from "@/components/shared/SmoothScroll";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Footer from "@/src/components/layout/Footer";
+import Navbar from "@/src/components/layout/Navbar";
+import SmoothScroll from "@/src/components/shared/SmoothScroll";
+
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -32,7 +33,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${manrope.variable} ${dmSerifDisplay.variable}`}
     >
-      <body className="min-h-screen flex flex-col antialiased">
+      <body id="top" className="min-h-screen flex flex-col antialiased">
         <SmoothScroll>
           <Navbar />
 

@@ -15,7 +15,7 @@ export default function SmoothScroll({ children }) {
         anchors: true,
       }}
     >
-      {children}
+      <div className="site-shell">{children}</div>
     </ReactLenis>
   );
 }
