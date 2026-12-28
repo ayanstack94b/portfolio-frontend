@@ -8,7 +8,7 @@ const heroProjects = [
   {
     id: "dashboard-front",
     title: "Analytics Interface",
-    image: "/images/dashboard2.jpg",
+    image: "/images/dashboard2.png",
     alt: "Analytics dashboard interface",
   },
   {
@@ -21,6 +21,12 @@ const heroProjects = [
     id: "dashboard-fourth",
     title: "Digital Experience",
     image: "/images/dashboard4.png",
+    alt: "Digital experience interface",
+  },
+  {
+    id: "dashboard-fifth",
+    title: "Digital Experience",
+    image: "/images/dashboard5.png",
     alt: "Digital experience interface",
   },
 ];
