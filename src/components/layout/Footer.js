@@ -100,7 +100,7 @@ export default function Footer() {
                         focus-visible:outline-offset-4
                         focus-visible:outline-[#C66A35]"
             >
-              Start a Conversation
+              Start a Project
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -122,8 +122,7 @@ export default function Footer() {
         "
         >
           {/* Brand and Socials */}
-          <div
-            className=" flex items-center justify-between md:justify-start md:gap-7">
+          <div className=" flex items-center justify-between md:justify-start md:gap-7">
             <Link
               href="/"
               aria-label="Ayan Banerjee - Home"

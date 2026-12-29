@@ -321,7 +321,7 @@ export default function Navbar() {
               aria-label="Close navigation menu"
               onClick={closeMenu}
             >
-              ×
+              X
             </button>
           </div>
 

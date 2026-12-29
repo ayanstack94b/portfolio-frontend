@@ -7,9 +7,9 @@ export default function HeroActions() {
       <Link
         href="/contact"
         className="main-cta group inline-flex items-center gap-3"
-        aria-label="Discuss a project"
+        aria-label="Start a Project"
       >
-        <span>Discuss a Project</span>
+        <span>Start a Project</span>
 
         <span
           aria-hidden="true"
