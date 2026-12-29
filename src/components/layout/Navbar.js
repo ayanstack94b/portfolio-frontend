@@ -203,7 +203,7 @@ export default function Navbar() {
             <Link href="/contact" className="navbar-cta">
               <span>Start a Project</span>
 
-              <span className="navbar-cta-arrow" aria-hidden="true">
+              <span className="cta-arrow" aria-hidden="true">
                 ↗
               </span>
             </Link>
@@ -431,13 +431,13 @@ export default function Navbar() {
               onClick={closeMenu}
               className="group relative mt-8 flex w-full items-center justify-center gap-4 overflow-hidden border border-[var(--color-primary)] bg-[var(--color-primary)] px-6 py-[17px] text-[14px] font-bold tracking-wide text-white transition-colors duration-300 hover:border-[var(--color-foreground)] hover:bg-[var(--color-foreground)]"
             >
-              <span className="relative z-10 font-bold text-white">
+              <span className="relative z-10 font-bolder text-lg text-white">
                 Start a Project
               </span>
 
               <span
                 aria-hidden="true"
-                className="relative z-10 inline-block text-[19px] font-bold text-white animate-bounce"
+                className="relative z-10 inline-block text-[19px] font-bold text-white cta-arrow"
               >
                 ↗
               </span>

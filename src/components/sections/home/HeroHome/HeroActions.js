@@ -11,11 +11,8 @@ export default function HeroActions() {
       >
         <span>Start a Project</span>
 
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        >
-          →
+        <span aria-hidden="true" className="cta-arrow">
+          ↗
         </span>
       </Link>
 
@@ -27,11 +24,8 @@ export default function HeroActions() {
       >
         <span>Explore My Work</span>
 
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
-        >
-          ↗
+        <span aria-hidden="true" className="">
+          →
         </span>
       </Link>
     </div>

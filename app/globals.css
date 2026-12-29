@@ -321,9 +321,10 @@ p {
 }
 
 
-/* Automatic CTA arrow movement */
 
-.navbar-cta-arrow {
+/* Reusable CTA arrow animation */
+
+.cta-arrow {
   display: inline-block;
   animation: cta-arrow-jump 1.8s ease-in-out infinite;
 }
@@ -347,10 +348,11 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar-cta-arrow {
+  .cta-arrow {
     animation: none;
   }
 }
+
 
 
 /* =========================================
@@ -380,7 +382,7 @@ p {
   color: var(--color-white);
 
   border: 1px solid var(--color-primary);
-  border-radius: var(--radius-full);
+  border-radius: 6px;
 
   font-family: var(--font-body);
   font-size: 14px;
@@ -429,13 +431,19 @@ p {
   color: var(--color-foreground);
 
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-full);
+  border-radius: 6px;
 
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
 
-  transition: all var(--transition-normal);
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-normal);
 }
 
 .secondary-cta:hover {
@@ -443,6 +451,16 @@ p {
   border-color: var(--color-primary);
   transform: translateY(-2px);
 }
+
+.secondary-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.secondary-cta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
 
 
 /* =========================================

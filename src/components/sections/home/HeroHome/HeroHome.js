@@ -8,7 +8,7 @@ export default function HeroHome() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative w-full overflow-hidden bg-background"
+      className="relative isolate w-full overflow-hidden bg-transparent"
     >
       <div className="container section-padding">
         <div

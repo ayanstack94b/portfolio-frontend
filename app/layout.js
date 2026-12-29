@@ -4,7 +4,7 @@ import "./globals.css";
 import Footer from "@/src/components/layout/Footer";
 import Navbar from "@/src/components/layout/Navbar";
 import SmoothScroll from "@/src/components/shared/SmoothScroll";
-
+import GlobalBackground from "@/src/components/effects/GlobalBackground";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -33,14 +33,16 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${manrope.variable} ${dmSerifDisplay.variable}`}
     >
-      <body id="top" className="min-h-screen flex flex-col antialiased">
-        <SmoothScroll>
+      <body id="top" className="min-h-screen antialiased">
+        <GlobalBackground />
+
+        <div className="relative z-10 flex min-h-screen flex-col">
           <Navbar />
 
-          {children}
+          <SmoothScroll>{children}</SmoothScroll>
 
           <Footer />
-        </SmoothScroll>
+        </div>
       </body>
     </html>
   );
