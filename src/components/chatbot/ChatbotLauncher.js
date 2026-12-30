@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import RobotMascot from "./mascot/RobotMascot";
 
 export default function ChatbotLauncher({ isOpen, onClick }) {
   const shouldReduceMotion = useReducedMotion();
@@ -13,33 +14,30 @@ export default function ChatbotLauncher({ isOpen, onClick }) {
         isOpen ? "Close portfolio assistant" : "Open portfolio assistant"
       }
       aria-expanded={isOpen}
-      className="fixed bottom-7 right-7 z-[900] flex h-[62px] w-[62px] items-center justify-center rounded-full border border-white/20 bg-[var(--color-primary)] text-white shadow-[0_8px_28px_rgba(56,40,32,0.22)] transition-colors duration-300 hover:bg-[var(--color-foreground)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] max-[767px]:bottom-5 max-[767px]:right-5 max-[767px]:h-[56px] max-[767px]:w-[56px]"
+      className="fixed bottom-5 right-5 z-[900] flex h-[130px] w-[120px] items-end justify-center overflow-visible border-0 bg-transparent p-0 shadow-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] max-[767px]:bottom-3 max-[767px]:right-3 max-[767px]:h-[112px] max-[767px]:w-[104px]"
       initial={false}
-      whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.04 }}
-      whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+      whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.04 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
     >
-      <motion.svg
-        width="26"
-        height="26"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        animate={shouldReduceMotion ? undefined : { rotate: isOpen ? 90 : 0 }}
-        transition={{ duration: 0.25 }}
-      >
-        {isOpen ? (
-          <path d="M6 6L18 18M18 6L6 18" />
-        ) : (
-          <>
-            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4h2A7.5 7.5 0 0 1 20 11.5Z" />
-            <path d="M8 11h.01M12 11h.01M16 11h.01" />
-          </>
+      <RobotMascot size={108} auto className="pointer-events-none" />
+
+      <AnimatePresence>
+        {!isOpen && (
+          <motion.div
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 8, scale: 0.9 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.9 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute bottom-[105px] right-[68px] z-10 w-max max-w-[190px] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3 text-left text-xs font-semibold leading-relaxed text-[var(--color-foreground)] shadow-[0_8px_24px_rgba(56,40,32,0.14)] max-[767px]:bottom-[94px] max-[767px]:right-[58px] max-[767px]:max-w-[165px]"
+          >
+            Hey! Can I help you?
+          </motion.div>
         )}
-      </motion.svg>
+      </AnimatePresence>
     </motion.button>
   );
 }

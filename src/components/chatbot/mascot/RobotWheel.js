@@ -1,60 +1,67 @@
 export default function RobotWheel({ gradients }) {
   return (
     <g className="robot-wheel">
-      {/* Wheel upper suspension */}
+      {/* Fixed suspension mount */}
       <path
-        d="M131 320 Q130 334 137 339 L183 339 Q190 334 189 320"
+        d="M139 306 Q160 296 181 306 L181 320 Q160 326 139 320 Z"
         fill={`url(#${gradients.brown})`}
         stroke="#211711"
-        strokeWidth="5"
+        strokeWidth="4"
+        strokeLinejoin="round"
       />
 
-      {/* Main wheel */}
-      <path
-        d="M122 317
-           Q123 307 138 307
-           L182 307
-           Q197 307 198 320
-           L199 338
-           Q197 352 184 355
-           L136 355
-           Q123 351 122 338 Z"
-        fill={`url(#${gradients.wheel})`}
-        stroke="#211711"
-        strokeWidth="6"
-      />
+      {/* Rotating circular wheel */}
+      <g className="robot-wheel-rotor">
+        {/* Outer rubber tyre */}
+        <circle
+          cx="160"
+          cy="333"
+          r="26"
+          fill="#211711"
+          stroke="#382820"
+          strokeWidth="5"
+        />
 
-      {/* Orange illuminated wheel ring */}
-      <path
-        d="M142 318
-           Q160 312 178 318
-           Q185 323 185 335
-           Q185 347 177 349
-           L143 349
-           Q135 345 135 334
-           Q135 323 142 318 Z"
-        fill="none"
-        stroke="#E88B35"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
+        {/* Tyre sidewall */}
+        <circle
+          cx="160"
+          cy="333"
+          r="20"
+          fill={`url(#${gradients.wheel})`}
+          stroke="#805335"
+          strokeWidth="2"
+        />
 
-      {/* Inner glow */}
-      <path
-        d="M145 321 Q160 316 175 321"
-        stroke="#FFC06B"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.9"
-      />
+        {/* Orange inner rim */}
+        <circle
+          cx="160"
+          cy="333"
+          r="14"
+          fill="#382820"
+          stroke="#E88B35"
+          strokeWidth="4"
+        />
 
-      {/* Wheel side detail */}
-      <path
-        d="M128 329 L128 339"
-        stroke="#9A6843"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
+        {/* Wheel spokes */}
+        <g stroke="#D99A5D" strokeWidth="2.5" strokeLinecap="round">
+          <path d="M160 321 V345" />
+          <path d="M148 333 H172" />
+          <path d="M151.5 324.5 L168.5 341.5" />
+          <path d="M168.5 324.5 L151.5 341.5" />
+        </g>
+
+        {/* Central axle */}
+        <circle
+          cx="160"
+          cy="333"
+          r="6"
+          fill={`url(#${gradients.shellLight})`}
+          stroke="#382820"
+          strokeWidth="2.5"
+        />
+
+        <circle cx="160" cy="333" r="2" fill="#C66A35" />
+      </g>
     </g>
   );
 }

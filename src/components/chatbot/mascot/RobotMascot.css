@@ -195,6 +195,11 @@
   transform-origin: center center;
 }
 
+.robot-wheel-rotor {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
 @keyframes robot-wheel-roll {
   from {
     transform: rotate(0deg);
@@ -205,10 +210,12 @@
   }
 }
 
-/* Wheel rotation while roaming */
-
-.robot-mascot--roaming .robot-wheel {
+.robot-mascot--roaming .robot-wheel-rotor {
   animation: robot-wheel-roll 0.45s linear infinite;
+}
+
+.robot-mascot--spinning .robot-wheel-rotor {
+  animation: robot-wheel-roll 0.8s linear infinite;
 }
 
 /* =========================================

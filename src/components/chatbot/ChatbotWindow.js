@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import RobotMascot from "./mascot/RobotMascot";
+
 
 
 export default function ChatbotWindow({ onClose }) {
@@ -32,7 +32,14 @@ export default function ChatbotWindow({ onClose }) {
             Your guide to my digital work.
           </p>
         </div> */}
-          <RobotMascot size={72} state="happy" />
+        <div>
+          <p className="font-[var(--font-display)] text-xl">
+            Ayon&apos;s Assistant
+          </p>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
+            Your guide to my digital work.
+          </p>
+        </div>
 
         <button
           type="button"

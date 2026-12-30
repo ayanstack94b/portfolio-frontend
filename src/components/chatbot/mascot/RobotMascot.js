@@ -10,21 +10,11 @@ import RobotWheel from "./RobotWheel";
 import "./RobotMascot.css";
 
 const ACTIVITIES = [
-  { name: "thinking", duration: 3500, weight: 3 },
-  { name: "helping", duration: 3000, weight: 4 },
-  { name: "spinning", duration: 2200, weight: 1 },
-  { name: "roaming", duration: 3500, weight: 2 },
+  { name: "thinking", duration: 3500 },
+  { name: "helping", duration: 3000 },
+  { name: "roaming", duration: 3500 },
+  { name: "spinning", duration: 2200 },
 ];
-
-function getRandomActivity() {
-  const weightedActivities = ACTIVITIES.flatMap((activity) =>
-    Array(activity.weight).fill(activity),
-  );
-
-  return weightedActivities[
-    Math.floor(Math.random() * weightedActivities.length)
-  ];
-}
 
 export default function RobotMascot({
   state = "idle",
@@ -40,17 +30,21 @@ export default function RobotMascot({
     if (!auto) return;
 
     let activityTimer;
-    let idleTimer;
+    let activityIndex = 0;
     let cancelled = false;
 
     function scheduleActivity() {
-      const nextActivity = getRandomActivity();
+      if (cancelled) return;
+
+      const nextActivity = ACTIVITIES[activityIndex];
+
       console.log("🤖 Robot activity:", nextActivity.name);
+
       setActivity(nextActivity.name);
 
-      activityTimer = setTimeout(() => {
-        if (cancelled) return;
+      activityIndex = (activityIndex + 1) % ACTIVITIES.length;
 
+      activityTimer = setTimeout(() => {
         scheduleActivity();
       }, nextActivity.duration);
     }
@@ -60,7 +54,6 @@ export default function RobotMascot({
     return () => {
       cancelled = true;
       clearTimeout(activityTimer);
-      clearTimeout(idleTimer);
     };
   }, [auto]);
 
