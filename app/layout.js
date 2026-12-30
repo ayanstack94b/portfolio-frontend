@@ -5,6 +5,7 @@ import Footer from "@/src/components/layout/Footer";
 import Navbar from "@/src/components/layout/Navbar";
 import SmoothScroll from "@/src/components/shared/SmoothScroll";
 import GlobalBackground from "@/src/components/effects/GlobalBackground";
+import Chatbot from "@/src/components/chatbot/Chatbot";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -43,6 +44,8 @@ export default function RootLayout({ children }) {
 
           <Footer />
         </div>
+
+        <Chatbot />
       </body>
     </html>
   );

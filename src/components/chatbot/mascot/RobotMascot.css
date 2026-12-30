@@ -1,0 +1,379 @@
+
+/* =========================================
+   ROBOT MASCOT — BASE
+========================================= */
+
+.robot-mascot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  perspective: 700px;
+  transform-style: preserve-3d;
+  background: transparent;
+  border: none;
+}
+
+/* =========================================
+   IDLE FLOATING
+========================================= */
+
+.robot-mascot--idle {
+  animation: robot-float 3.5s ease-in-out infinite;
+}
+
+@keyframes robot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =========================================
+   HEAD MOVEMENT
+========================================= */
+
+.robot-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: robot-head-idle 4s ease-in-out infinite;
+}
+
+@keyframes robot-head-idle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+/* =========================================
+   EYES — NATURAL BLINKING
+========================================= */
+
+.robot-eyes,
+.robot-eye-highlights {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: robot-blink 5s infinite;
+}
+
+.robot-eye-highlights {
+  pointer-events: none;
+}
+
+@keyframes robot-blink {
+  0%,
+  40%,
+  42%,
+  70%,
+  72%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  41%,
+  71% {
+    transform: scaleY(0.08);
+  }
+}
+
+.robot-mascot--thinking .robot-eyes,
+.robot-mascot--listening .robot-eyes,
+.robot-mascot--helping .robot-eyes,
+.robot-mascot--typing .robot-eyes {
+  animation-duration: 4.5s;
+}
+
+/* =========================================
+   ARTICULATED ARMS — BASE
+========================================= */
+
+.robot-arm {
+  transform-box: fill-box;
+}
+
+.robot-upper-arm {
+  transform-box: view-box;
+  transform-origin: 226px 238px;
+}
+
+.robot-forearm {
+  transform-box: view-box;
+  transform-origin: 276px 210px;
+}
+
+.robot-hand {
+  transform-box: view-box;
+  transform-origin: 296px 174px;
+}
+
+/* Keep all arm parts still by default */
+
+.robot-upper-arm,
+.robot-forearm,
+.robot-hand {
+  animation: none;
+}
+
+/* =========================================
+   SHOULDER MOVEMENT
+========================================= */
+
+@keyframes robot-shoulder-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* =========================================
+   ELBOW MOVEMENT
+========================================= */
+
+@keyframes robot-elbow-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+/* =========================================
+   WRIST MOVEMENT
+========================================= */
+
+@keyframes robot-wrist-wave {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+  }
+
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+/* =========================================
+   HELPING — FRIENDLY HAND WAVE
+========================================= */
+
+.robot-mascot--helping .robot-arm--right .robot-upper-arm {
+  animation: robot-shoulder-wave 1.8s ease-in-out infinite;
+}
+
+.robot-mascot--helping .robot-arm--right .robot-forearm {
+  animation: robot-elbow-wave 1s ease-in-out infinite;
+}
+
+.robot-mascot--helping .robot-hand {
+  animation: robot-wrist-wave 0.55s ease-in-out infinite;
+}
+
+/* =========================================
+   ROBOT WHEEL
+========================================= */
+
+.robot-wheel {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@keyframes robot-wheel-roll {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Wheel rotation while roaming */
+
+.robot-mascot--roaming .robot-wheel {
+  animation: robot-wheel-roll 0.45s linear infinite;
+}
+
+/* =========================================
+   THINKING — HEAD TILT
+========================================= */
+
+.robot-mascot--thinking .robot-head {
+  animation: robot-think 2.5s ease-in-out infinite;
+}
+
+@keyframes robot-think {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  35% {
+    transform: rotate(6deg);
+  }
+
+  65% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Keep arms still while thinking */
+
+.robot-mascot--thinking .robot-upper-arm,
+.robot-mascot--thinking .robot-forearm,
+.robot-mascot--thinking .robot-hand {
+  animation: none;
+}
+
+/* =========================================
+   LISTENING
+========================================= */
+
+.robot-mascot--listening .robot-head {
+  animation: robot-listen 2s ease-in-out infinite;
+}
+
+@keyframes robot-listen {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* =========================================
+   HAPPY
+========================================= */
+
+.robot-mascot--happy .robot-arm--right .robot-upper-arm {
+  animation: robot-shoulder-wave 1.2s ease-in-out infinite;
+}
+
+.robot-mascot--happy .robot-arm--right .robot-forearm {
+  animation: robot-elbow-wave 0.8s ease-in-out infinite;
+}
+
+.robot-mascot--happy .robot-hand {
+  animation: robot-wrist-wave 0.35s ease-in-out infinite;
+}
+
+/* =========================================
+   AUTONOMOUS MOVEMENT — ROAMING
+========================================= */
+
+.robot-mascot--roaming {
+  animation: robot-roam 3.5s ease-in-out both;
+}
+
+@keyframes robot-roam {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(18px);
+  }
+
+  50% {
+    transform: translateX(32px);
+  }
+
+  75% {
+    transform: translateX(12px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   AUTONOMOUS MOVEMENT — FULL BODY SPIN
+========================================= */
+
+.robot-mascot--spinning {
+  animation: robot-full-spin 2.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  transform-origin: center center;
+}
+
+@keyframes robot-full-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   SPINNING — WHEEL
+========================================= */
+
+.robot-mascot--spinning .robot-wheel {
+  animation: robot-wheel-roll 0.8s linear infinite;
+}
+
+/* Pause head movement during full-body movement */
+
+.robot-mascot--roaming .robot-head,
+.robot-mascot--spinning .robot-head {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   TYPING
+========================================= */
+
+.robot-mascot--typing .robot-arm--left {
+  animation: robot-type 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes robot-type {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(3px);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-mascot,
+  .robot-head,
+  .robot-eyes,
+  .robot-eye-highlights,
+  .robot-arm,
+  .robot-upper-arm,
+  .robot-forearm,
+  .robot-hand,
+  .robot-wheel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
