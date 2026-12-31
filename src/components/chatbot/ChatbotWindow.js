@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
 import ChatHeader from "./ChatHeader";
@@ -10,18 +11,22 @@ import ChatInput from "./ChatInput";
 export default function ChatbotWindow({ onClose, chatbot }) {
   const shouldReduceMotion = useReducedMotion();
 
-  const {
-    messages,
-    isLoading,
-    isSending,
-    isActive,
-    error,
-    options,
-    links,
-    fallbackCta,
-    selectOption,
-    sendMessage,
-  } = chatbot;
+const {
+  messages,
+  currentNode,
+  isLoading,
+  isSending,
+  isActive,
+  error,
+  options,
+  links,
+  fallbackCtas = [],
+  selectOption,
+  sendMessage,
+} = chatbot;
+
+const showFallbackActions =
+  !currentNode && !options.length && !links.length && fallbackCtas.length > 0;
 
   return (
     <motion.section
@@ -70,13 +75,51 @@ export default function ChatbotWindow({ onClose, chatbot }) {
             </div>
           )}
 
-          {!options.length && !links.length && fallbackCta?.url && (
-            <a
-              href={fallbackCta.url}
-              className="text-xs font-medium text-[var(--color-primary)] underline underline-offset-4"
-            >
-              {fallbackCta.label}
-            </a>
+          {showFallbackActions && (
+            <div className="flex flex-col gap-2">
+              {fallbackCtas.map((cta, index) => {
+                const isPrimary =
+                  cta.label?.toLowerCase() === "connect to ayon";
+
+                if (cta.nextNode) {
+                  return (
+                    <button
+                      key={`${cta.label}-${cta.nextNode}-${index}`}
+                      type="button"
+                      onClick={() => selectOption(cta)}
+                      disabled={isSending}
+                      className="w-full rounded-xl border border-[var(--color-border)] px-4 py-3 text-left text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {cta.label}
+                    </button>
+                  );
+                }
+
+                if (cta.url) {
+                  return (
+                    <Link
+                      key={`${cta.label}-${cta.url}-${index}`}
+                      href={cta.url}
+                      className={
+                        isPrimary
+                          ? "main-cta flex w-full items-center justify-center gap-3"
+                          : "w-full rounded-xl border border-[var(--color-border)] px-4 py-3 text-left text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                      }
+                    >
+                      <span>{cta.label}</span>
+
+                      {isPrimary && (
+                        <span className="cta-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      )}
+                    </Link>
+                  );
+                }
+
+                return null;
+              })}
+            </div>
           )}
         </div>
       )}

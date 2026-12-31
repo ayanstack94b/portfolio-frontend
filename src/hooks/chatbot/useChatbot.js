@@ -80,28 +80,32 @@ const useChatbot = () => {
         }
 
         // Restore previous conversation if available
-    let savedConversation = null;
+        let savedConversation = null;
 
-    try {
-      const storedData = localStorage.getItem(STORAGE_KEY);
+        try {
+          const storedData = localStorage.getItem(STORAGE_KEY);
 
-      if (storedData) {
-        const parsedData = JSON.parse(storedData);
+          if (storedData) {
+            const parsedData = JSON.parse(storedData);
 
-        const isSessionValid =
-          parsedData.lastActivity &&
-          Date.now() - parsedData.lastActivity < SESSION_EXPIRY;
+            const isSessionValid =
+              parsedData.lastActivity &&
+              Date.now() - parsedData.lastActivity < SESSION_EXPIRY;
 
-        if (isSessionValid) {
-          savedConversation = parsedData;
-        } else {
+            if (isSessionValid) {
+              savedConversation = parsedData;
+            } else {
+              localStorage.removeItem(STORAGE_KEY);
+            }
+          }
+        } catch (storageError) {
+          console.error(
+            "Unable to restore chatbot conversation:",
+            storageError,
+          );
+
           localStorage.removeItem(STORAGE_KEY);
         }
-      }
-    } catch (storageError) {
-      console.error("Unable to restore chatbot conversation:", storageError);
-      localStorage.removeItem(STORAGE_KEY);
-    }
 
         const hasValidMessages =
           Array.isArray(savedConversation?.messages) &&
@@ -271,7 +275,9 @@ const useChatbot = () => {
 
     options: currentNode?.options || [],
     links: currentNode?.links || [],
-    fallbackCta: config?.fallback?.cta || null,
+    fallbackCtas: Array.isArray(config?.fallback?.ctas)
+      ? config.fallback.ctas
+      : [],
 
     selectOption,
     sendMessage,
