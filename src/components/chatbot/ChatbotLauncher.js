@@ -19,7 +19,11 @@ export default function ChatbotLauncher({ isOpen, onClick }) {
       whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.04 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
     >
-      <RobotMascot size={108} auto className="pointer-events-none" />
+      <RobotMascot
+        size={108}
+        auto
+        className="pointer-events-none max-[767px]:scale-[0.75] origin-bottom"
+      />
 
       <AnimatePresence>
         {!isOpen && (
@@ -32,7 +36,7 @@ export default function ChatbotLauncher({ isOpen, onClick }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.9 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="absolute bottom-[105px] right-[68px] z-10 w-max max-w-[190px] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3 text-left text-xs font-semibold leading-relaxed text-[var(--color-foreground)] shadow-[0_8px_24px_rgba(56,40,32,0.14)] max-[767px]:bottom-[94px] max-[767px]:right-[58px] max-[767px]:max-w-[165px]"
+            className="absolute bottom-[105px] right-[68px] z-10 hidden w-max max-w-[190px] rounded-2xl rounded-br-sm border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3 text-left text-xs font-semibold leading-relaxed text-[var(--color-foreground)] shadow-[0_8px_24px_rgba(56,40,32,0.14)] min-[768px]:block"
           >
             Hey! Can I help you?
           </motion.div>

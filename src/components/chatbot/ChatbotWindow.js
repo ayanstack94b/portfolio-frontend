@@ -69,6 +69,7 @@ const showFallbackActions =
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={onClose}
                   className="text-xs font-medium text-[var(--color-primary)] underline underline-offset-4 hover:opacity-70"
                 >
                   {link.label}
@@ -102,6 +103,7 @@ const showFallbackActions =
                     <Link
                       key={`${cta.label}-${cta.url}-${index}`}
                       href={cta.url}
+                      onClick={onClose}
                       className={
                         isPrimary
                           ? "main-cta flex w-full items-center justify-center gap-3"
