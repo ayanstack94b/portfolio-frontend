@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Swal from "sweetalert2";
 import { submitEnquiry } from "@/src/services/enquiryService";
 
 const initialFormData = {
@@ -11,6 +13,8 @@ const initialFormData = {
 };
 
 export default function EnquiryForm() {
+  const router = useRouter();
+
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -90,9 +94,28 @@ export default function EnquiryForm() {
       setFormData(initialFormData);
       setErrors({});
       setStatus("success");
-      setFeedback(
-        "Your enquiry has been submitted successfully. Thank you for getting in touch.",
-      );
+
+      const result = await Swal.fire({
+        icon: "success",
+        title: "Message received!",
+        text: "Thank you for reaching out. Your enquiry has been submitted successfully.",
+        confirmButtonText: "Back to Home",
+        confirmButtonColor: "#C66A35",
+        background: "#F5EEE4",
+        color: "#382820",
+        iconColor: "#C66A35",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        customClass: {
+          popup: "portfolio-swal-popup",
+          title: "portfolio-swal-title",
+          confirmButton: "portfolio-swal-button",
+        },
+      });
+
+      if (result.isConfirmed) {
+        router.push("/");
+      }
     } catch (error) {
       setStatus("error");
       setFeedback(error.message || "Something went wrong. Please try again.");
@@ -107,7 +130,6 @@ export default function EnquiryForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="w-full">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {/* Name */}
         <div>
           <label htmlFor="name" className={labelClass}>
             Your name <span className="text-[var(--color-primary)]">*</span>
@@ -135,7 +157,6 @@ export default function EnquiryForm() {
           )}
         </div>
 
-        {/* Email */}
         <div>
           <label htmlFor="email" className={labelClass}>
             Email address <span className="text-[var(--color-primary)]">*</span>
@@ -163,7 +184,6 @@ export default function EnquiryForm() {
           )}
         </div>
 
-        {/* Subject */}
         <div className="sm:col-span-2">
           <label htmlFor="subject" className={labelClass}>
             Subject <span className="text-[var(--color-primary)]">*</span>
@@ -190,7 +210,6 @@ export default function EnquiryForm() {
           )}
         </div>
 
-        {/* Message */}
         <div className="sm:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <label htmlFor="message" className={labelClass}>
@@ -225,18 +244,16 @@ export default function EnquiryForm() {
         </div>
       </div>
 
-      {/* Submission feedback */}
-      <div className="mt-6" aria-live="polite" aria-atomic="true">
-        {feedback && (
-          <p
-            className={`text-sm leading-relaxed ${
-              status === "success" ? "text-green-800" : "text-red-700"
-            }`}
-          >
-            {feedback}
-          </p>
-        )}
-      </div>
+      {feedback && (
+        <p
+          className={`mt-6 text-sm leading-relaxed ${
+            status === "success" ? "text-green-800" : "text-red-700"
+          }`}
+          role="alert"
+        >
+          {feedback}
+        </p>
+      )}
 
       <button
         type="submit"
