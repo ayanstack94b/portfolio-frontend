@@ -20,7 +20,8 @@ export default function ChatMessages({
   return (
     <div
       ref={containerRef}
-      className="flex flex-1 flex-col gap-4 overflow-y-auto p-5"
+      data-lenis-prevent
+      className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-5"
       aria-live="polite"
       aria-label="Chat conversation"
     >
