@@ -19,6 +19,7 @@ const useChatbot = () => {
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const [error, setError] = useState(null);
 
   const messageId = useRef(0);
@@ -31,21 +32,28 @@ const useChatbot = () => {
   });
 
   // Add bot messages
-  const addBotMessages = useCallback((nodeMessages = []) => {
-    const formattedMessages = nodeMessages.map((content) =>
-      createMessage("bot", content),
-    );
+  const addBotMessages = useCallback(async (nodeMessages = []) => {
+    for (let i = 0; i < nodeMessages.length; i++) {
+      setIsTyping(true);
 
-    setMessages((previous) => [...previous, ...formattedMessages]);
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+
+      setMessages((previous) => [
+        ...previous,
+        createMessage("bot", nodeMessages[i]),
+      ]);
+
+      setIsTyping(false);
+    }
   }, []);
 
   // Display a chatbot node
   const displayNode = useCallback(
-    (node) => {
+    async (node) => {
       if (!node) return;
 
       setCurrentNode(node);
-      addBotMessages(node.messages);
+      await addBotMessages(node.messages);
     },
     [addBotMessages],
   );
@@ -270,6 +278,7 @@ const useChatbot = () => {
 
     isLoading,
     isSending,
+    isTyping,
     isActive: config?.isActive ?? false,
     error,
 

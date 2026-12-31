@@ -16,6 +16,7 @@ const {
   currentNode,
   isLoading,
   isSending,
+  isTyping,
   isActive,
   error,
   options,
@@ -49,6 +50,7 @@ const showFallbackActions =
         messages={messages}
         isLoading={isLoading}
         isSending={isSending}
+        isTyping={isTyping}
       />
 
       {!isLoading && isActive && (
