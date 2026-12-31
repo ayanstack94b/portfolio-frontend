@@ -1,0 +1,72 @@
+
+/* =========================================
+   WORK FILTERS
+========================================= */
+
+.work-filters {
+  width: 100%;
+  margin: 30px 0 45px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.work-filters__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.work-filters__button {
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.work-filters__button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.work-filters__button.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .work-filters {
+    margin: 20px 0 32px;
+    padding: 14px 0;
+  }
+
+  .work-filters__list {
+    gap: 8px;
+  }
+
+  .work-filters__button {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filters__button {
+    transition: none;
+  }
+}

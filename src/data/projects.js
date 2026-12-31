@@ -10,6 +10,7 @@ export const projects = [
     coverImage: null,
 
     categories: ["UX/UI Design", "Development"],
+    workCategory: "web-platforms",
     services: [],
     technologies: [],
 
@@ -31,6 +32,7 @@ export const projects = [
     coverImage: null,
 
     categories: ["Commerce Concept", "Business Development"],
+    workCategory: "commerce",
     services: [],
     technologies: [],
 
@@ -52,6 +54,7 @@ export const projects = [
     coverImage: null,
 
     categories: ["UX/UI Design", "AI", "Development"],
+    workCategory: "experiments",
     services: [],
     technologies: [],
 

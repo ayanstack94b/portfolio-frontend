@@ -1,0 +1,164 @@
+
+/* =========================================
+   COLLABORATION CTA
+========================================= */
+
+.collaboration-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 50px;
+  width: 100%;
+  margin-top: 100px;
+  padding: 65px 70px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.collaboration-cta__content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.collaboration-cta__eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.collaboration-cta__title {
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.collaboration-cta__title span {
+  display: block;
+  color: var(--color-primary);
+}
+
+.collaboration-cta__description {
+  max-width: 470px;
+  margin-top: 20px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.collaboration-cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 30px;
+  padding: 15px 22px;
+  border: 1px solid var(--color-primary);
+  border-radius: 3px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.collaboration-cta__button:hover {
+  background: transparent;
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.collaboration-cta__button span {
+  font-size: 18px;
+}
+
+/* =========================================
+   WORKFLOW ILLUSTRATION
+========================================= */
+
+.collaboration-cta__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: 100%;
+  max-width: 390px;
+}
+
+.collaboration-cta__illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .collaboration-cta {
+    gap: 25px;
+    padding: 50px 40px;
+  }
+
+  .collaboration-cta__visual {
+    max-width: 280px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .collaboration-cta {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 65px;
+    padding: 40px 25px;
+  }
+
+  .collaboration-cta__title {
+    font-size: clamp(38px, 10vw, 50px);
+  }
+
+  .collaboration-cta__description {
+    font-size: 12px;
+  }
+
+  .collaboration-cta__visual {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .collaboration-cta__button {
+    transition: none;
+  }
+}
