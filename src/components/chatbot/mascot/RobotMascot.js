@@ -38,8 +38,6 @@ export default function RobotMascot({
 
       const nextActivity = ACTIVITIES[activityIndex];
 
-      console.log("🤖 Robot activity:", nextActivity.name);
-
       setActivity(nextActivity.name);
 
       activityIndex = (activityIndex + 1) % ACTIVITIES.length;

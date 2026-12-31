@@ -5,9 +5,13 @@ import { AnimatePresence } from "motion/react";
 
 import ChatbotLauncher from "./ChatbotLauncher";
 import ChatbotWindow from "./ChatbotWindow";
+import useChatbot from "@/src/hooks/chatbot/useChatbot";
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
+
+  // Keep conversation state alive when the window closes.
+  const chatbot = useChatbot();
 
   const toggleChat = () => {
     setIsOpen((previous) => !previous);
@@ -22,7 +26,7 @@ export default function Chatbot() {
       <ChatbotLauncher isOpen={isOpen} onClick={toggleChat} />
 
       <AnimatePresence>
-        {isOpen && <ChatbotWindow onClose={closeChat} />}
+        {isOpen && <ChatbotWindow onClose={closeChat} chatbot={chatbot} />}
       </AnimatePresence>
     </>
   );

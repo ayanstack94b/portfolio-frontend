@@ -2,10 +2,26 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+import ChatHeader from "./ChatHeader";
+import ChatMessages from "./ChatMessages";
+import QuickReplies from "./QuickReplies";
+import ChatInput from "./ChatInput";
 
-
-export default function ChatbotWindow({ onClose }) {
+export default function ChatbotWindow({ onClose, chatbot }) {
   const shouldReduceMotion = useReducedMotion();
+
+  const {
+    messages,
+    isLoading,
+    isSending,
+    isActive,
+    error,
+    options,
+    links,
+    fallbackCta,
+    selectOption,
+    sendMessage,
+  } = chatbot;
 
   return (
     <motion.section
@@ -22,51 +38,63 @@ export default function ChatbotWindow({ onClose }) {
       aria-modal="false"
       aria-label="Portfolio assistant"
     >
-      {/* Temporary Chat Header */}
+      <ChatHeader onClose={onClose} isActive={isActive} />
 
-      <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4">
-        {/* <div>
-          <p className="font-[var(--font-display)] text-xl">Ayon&apos;s Assistant</p>
+      <ChatMessages
+        messages={messages}
+        isLoading={isLoading}
+        isSending={isSending}
+      />
 
-          <p className="mt-1 text-xs text-[var(--color-muted)]">
-            Your guide to my digital work.
-          </p>
-        </div> */}
-        <div>
-          <p className="font-[var(--font-display)] text-xl">
-            Ayon&apos;s Assistant
-          </p>
-          <p className="mt-1 text-xs text-[var(--color-muted)]">
-            Your guide to my digital work.
-          </p>
+      {!isLoading && isActive && (
+        <div className="flex flex-col gap-3 px-5 pb-3">
+          <QuickReplies
+            options={options}
+            onSelect={selectOption}
+            disabled={isSending}
+          />
+
+          {links.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {links.map((link) => (
+                <a
+                  key={`${link.label}-${link.url}`}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-[var(--color-primary)] underline underline-offset-4 hover:opacity-70"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {!options.length && !links.length && fallbackCta?.url && (
+            <a
+              href={fallbackCta.url}
+              className="text-xs font-medium text-[var(--color-primary)] underline underline-offset-4"
+            >
+              {fallbackCta.label}
+            </a>
+          )}
         </div>
+      )}
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close chat"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-lg transition-colors hover:bg-[var(--color-primary)] hover:text-white"
-        >
-          ×
-        </button>
-      </div>
-
-      {/* Temporary Welcome Area */}
-
-      <div className="flex flex-1 flex-col justify-end gap-4 overflow-y-auto p-5">
-        <div className="max-w-[85%] rounded-tr-2xl rounded-br-2xl rounded-bl-2xl bg-[var(--color-surface)] p-4 text-sm leading-relaxed">
-          Hello! Welcome to my portfolio.
-          <br />
-          <br />I can help you explore my work, services and how we can work
-          together.
-        </div>
-      </div>
-
-      {/* Temporary Input Area */}
+      {error && (
+        <p role="alert" className="px-5 pb-2 text-xs text-red-600">
+          {error}
+        </p>
+      )}
 
       <div className="border-t border-[var(--color-border)] p-4">
-        <p className="text-center text-xs text-[var(--color-muted)]">
-          Conversation interface is under development.
+        <ChatInput
+          onSend={sendMessage}
+          disabled={isLoading || isSending || !isActive}
+        />
+
+        <p className="mt-2 text-center text-[10px] text-[var(--color-muted)]">
+          Portfolio assistant · Predefined responses
         </p>
       </div>
     </motion.section>
