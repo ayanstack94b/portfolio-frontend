@@ -34,7 +34,7 @@ export default function CollaborationCTA() {
 
       <div className="collaboration-cta__visual">
         <Image
-          src="/images/collaboration-workflow.webp"
+          src="/images/collaboration-vector.webp"
           alt="Idea, design and build process leading to a digital product"
           width={1254}
           height={1254}
