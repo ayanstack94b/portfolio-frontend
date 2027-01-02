@@ -1,0 +1,335 @@
+{
+    "slug": "dxm-india",
+    "title": "DXM India",
+    "status": "published",
+    "metadata": {
+        "category": [
+            "Digital Product",
+            "UI/UX Design",
+            "Full Stack Development"
+        ],
+        "client": "DXM India",
+        "role": null,
+        "timeline": null,
+        "technologies": [
+            "Next.js",
+            "React",
+            "Tailwind CSS",
+            "Node.js",
+            "Express",
+            "MongoDB",
+            "Cloudinary"
+        ],
+        "liveUrl": "https://dxm-india.netlify.app/",
+        "githubUrl": null
+    },
+    "hero": {
+        "eyebrow": "PROJECT CASE STUDY",
+        "title": "DXM India",
+        "description": "Building a digital platform for an independent extreme-metal concert organisation, booking agency and tour-management business.",
+        "coverImage": null
+    },
+    "sections": [
+        {
+            "id": "project-introduction",
+            "type": "introduction",
+            "enabled": true,
+            "title": "Understanding the business behind the platform",
+            "description": "DXM India operates within the independent extreme-metal music scene, connecting bands, artists, event organisers and audiences through concerts, bookings and music-related activities.",
+            "details": [
+                {
+                    "label": "Business",
+                    "value": "DXM India"
+                },
+                {
+                    "label": "Industry",
+                    "value": "Live Music & Entertainment"
+                },
+                {
+                    "label": "Project",
+                    "value": "Business Website & Management Platform"
+                },
+                {
+                    "label": "Role",
+                    "value": null
+                }
+            ],
+            "points": [
+                "Present the organisation and its activities clearly.",
+                "Make upcoming events and artist information accessible.",
+                "Provide dedicated information for bands and collaborators.",
+                "Create a central digital platform for business communication."
+            ],
+            "additionalParagraph": null,
+            "image": null,
+            "imageCaption": null,
+            "blocks": []
+        },
+        {
+            "id": "business-context",
+            "type": "business-context",
+            "enabled": true,
+            "title": "Understanding the business and its audience",
+            "description": "The platform needs to communicate with different groups of people, each with different expectations and reasons for visiting.",
+            "image": null,
+            "imagePosition": "right",
+            "content": [
+                {
+                    "title": "Music enthusiasts",
+                    "description": "People looking for upcoming concerts, event information and underground music activities."
+                },
+                {
+                    "title": "Bands and artists",
+                    "description": "Musicians looking for booking opportunities, collaborations and ways to connect with the organisation."
+                },
+                {
+                    "title": "Event organisers",
+                    "description": "People interested in working with DXM on concerts, tours and related activities."
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "audience-understanding",
+            "type": "audience",
+            "enabled": true,
+            "title": "A digital experience built around a distinct community",
+            "description": "Different visitors need different information. The website needs to make those paths understandable without forcing everyone through the same experience.",
+            "image": null,
+            "audiences": [
+                {
+                    "name": "Music fans",
+                    "need": "Discover concerts, explore artists and access event information."
+                },
+                {
+                    "name": "Bands and artists",
+                    "need": "Understand booking opportunities and submit applications."
+                },
+                {
+                    "name": "Organisers and collaborators",
+                    "need": "Understand DXM's activities and establish contact."
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "design-decisions",
+            "type": "design-decisions",
+            "enabled": true,
+            "title": "A visual identity that respects the culture without compromising clarity",
+            "description": "The visual direction should reflect the underground extreme-metal scene while keeping important website information easy to read and navigate.",
+            "image": null,
+            "typography": {
+                "headingFont": null,
+                "bodyFont": null,
+                "rationale": null
+            },
+            "colors": [
+                {
+                    "name": "Primary",
+                    "hex": null,
+                    "purpose": null
+                },
+                {
+                    "name": "Secondary",
+                    "hex": null,
+                    "purpose": null
+                },
+                {
+                    "name": "Accent",
+                    "hex": null,
+                    "purpose": null
+                },
+                {
+                    "name": "Background",
+                    "hex": null,
+                    "purpose": null
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "experience-planning",
+            "type": "experience-planning",
+            "enabled": true,
+            "title": "Making the experience easier to navigate",
+            "description": "Organising the website around the information and actions visitors need to access.",
+            "image": null,
+            "items": [
+                {
+                    "title": "Information architecture",
+                    "description": "Organising website content into understandable sections.",
+                    "image": null
+                },
+                {
+                    "title": "Navigation planning",
+                    "description": "Creating clear paths to important business information.",
+                    "image": null
+                },
+                {
+                    "title": "User flows",
+                    "description": "Mapping important visitor interactions and actions.",
+                    "image": null
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "features",
+            "type": "features",
+            "enabled": true,
+            "title": "Bringing the essential parts of the business together",
+            "description": "A collection of features designed to present DXM's activities and support different visitor needs.",
+            "items": [
+                {
+                    "id": "events",
+                    "title": "Events & Concerts",
+                    "description": "Present upcoming events and important concert information.",
+                    "image": null,
+                    "imageCaption": null
+                },
+                {
+                    "id": "artists",
+                    "title": "Artist Profiles",
+                    "description": "Showcase artists and bands associated with the organisation.",
+                    "image": null,
+                    "imageCaption": null
+                },
+                {
+                    "id": "merchandise",
+                    "title": "Merchandise",
+                    "description": "Present available merchandise and product information.",
+                    "image": null,
+                    "imageCaption": null
+                },
+                {
+                    "id": "applications",
+                    "title": "Band Applications",
+                    "description": "Provide bands with a dedicated application process.",
+                    "image": null,
+                    "imageCaption": null
+                },
+                {
+                    "id": "gallery",
+                    "title": "Gallery",
+                    "description": "Showcase moments from concerts and music events.",
+                    "image": null,
+                    "imageCaption": null
+                },
+                {
+                    "id": "enquiries",
+                    "title": "Enquiries & Contact",
+                    "description": "Provide a way for visitors and collaborators to contact DXM.",
+                    "image": null,
+                    "imageCaption": null
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "development",
+            "type": "development",
+            "enabled": true,
+            "title": "Turning the design into a working digital product",
+            "description": "The platform combines a public-facing website with backend services and an administrative dashboard for managing its content.",
+            "architectureImage": null,
+            "layers": [
+                {
+                    "title": "Frontend",
+                    "technologies": [
+                        "Next.js",
+                        "React",
+                        "Tailwind CSS"
+                    ],
+                    "description": "Responsive public-facing website and user interactions."
+                },
+                {
+                    "title": "Backend",
+                    "technologies": [
+                        "Node.js",
+                        "Express"
+                    ],
+                    "description": "API endpoints, business logic and application services."
+                },
+                {
+                    "title": "Database",
+                    "technologies": [
+                        "MongoDB"
+                    ],
+                    "description": "Storage and management of application data."
+                },
+                {
+                    "title": "Media management",
+                    "technologies": [
+                        "Cloudinary"
+                    ],
+                    "description": "Image storage and delivery."
+                },
+                {
+                    "title": "Administration",
+                    "technologies": [
+                        "Next.js",
+                        "React"
+                    ],
+                    "description": "Dashboard for managing website content and business information."
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "final-showcase",
+            "type": "showcase",
+            "enabled": true,
+            "title": "The complete digital experience",
+            "description": "A closer look at the implemented website across desktop and mobile screens.",
+            "items": [
+                {
+                    "title": "Homepage",
+                    "description": "The main entry point to the DXM India platform.",
+                    "desktopImage": null,
+                    "mobileImage": null
+                },
+                {
+                    "title": "Events",
+                    "description": "Event discovery and concert information.",
+                    "desktopImage": null,
+                    "mobileImage": null
+                },
+                {
+                    "title": "Artist profiles",
+                    "description": "Artist and band information.",
+                    "desktopImage": null,
+                    "mobileImage": null
+                },
+                {
+                    "title": "Other features",
+                    "description": null,
+                    "desktopImage": null,
+                    "mobileImage": null
+                }
+            ],
+            "blocks": []
+        },
+        {
+            "id": "reflection",
+            "type": "reflection",
+            "enabled": true,
+            "title": "What we built, what we learned, and what comes next",
+            "description": null,
+            "deliverables": [],
+            "challenges": [],
+            "learnings": [],
+            "futureImprovements": [],
+            "blocks": []
+        }
+    ],
+    "navigation": {
+        "previousProject": null,
+        "nextProject": "vengeance-house"
+    },
+    "seo": {
+        "metaTitle": "DXM India | Project Case Study",
+        "metaDescription": "A closer look at the design and development of the DXM India digital platform.",
+        "ogImage": null
+    }
+}

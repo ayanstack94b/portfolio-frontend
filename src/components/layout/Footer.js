@@ -125,7 +125,7 @@ export default function Footer() {
           <div className=" flex items-center justify-between md:justify-start md:gap-7">
             <Link
               href="/"
-              aria-label="Ayan Banerjee - Home"
+              aria-label="Ayon Banerjee - Home"
               className="
                 inline-flex items-center gap-2
                 font-display text-sm
@@ -138,7 +138,7 @@ export default function Footer() {
                 height={898}
                 className="w-[22px] h-[22px] object-contain"
               />
-              <span>Ayan Banerjee</span>
+              <span>Ayon Banerjee</span>
             </Link>
 
             <div className="flex items-center gap-3">
@@ -173,9 +173,7 @@ export default function Footer() {
             text-xs
           "
           >
-            <span className="text-white/55">
-              © {new Date().getFullYear()} Ayon Banerjee
-            </span>
+            <span className="text-white/55">&copy; 2027 Ayon Banerjee</span>
 
             <a
               href="#top"
